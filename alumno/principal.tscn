@@ -1,0 +1,92 @@
+[gd_scene load_steps=15 format=3]
+
+[ext_resource type="Script" path="res://alumno/principal.gd" id="1_principal"]
+[ext_resource type="Script" path="res://alumno/terreno.gd" id="2_terreno"]
+[ext_resource type="Shader" path="res://alumno/agua.gdshader" id="3_agua"]
+[ext_resource type="Script" path="res://alumno/montanas.gd" id="4_montanas"]
+[ext_resource type="Script" path="res://alumno/arbustos.gd" id="5_arbustos"]
+[ext_resource type="Script" path="res://alumno/estrellas.gd" id="6_estrellas"]
+[ext_resource type="Script" path="res://alumno/personaje.gd" id="7_personaje"]
+[ext_resource type="Script" path="res://alumno/camara_seguimiento.gd" id="8_camara"]
+[ext_resource type="Script" path="res://alumno/hud.gd" id="9_hud"]
+
+[sub_resource type="ProceduralSkyMaterial" id="Cielo_material"]
+sky_top_color = Color(0.2, 0.45, 0.75, 1)
+sky_horizon_color = Color(0.62, 0.76, 0.88, 1)
+sky_energy_multiplier = 0.75
+ground_bottom_color = Color(0.25, 0.35, 0.4, 1)
+ground_horizon_color = Color(0.62, 0.76, 0.88, 1)
+ground_energy_multiplier = 0.6
+
+[sub_resource type="Sky" id="Cielo"]
+sky_material = SubResource("Cielo_material")
+
+[sub_resource type="Environment" id="Ambiente_recurso"]
+background_mode = 2
+sky = SubResource("Cielo")
+ambient_light_source = 2
+ambient_light_color = Color(0.55, 0.65, 0.8, 1)
+ambient_light_energy = 0.35
+tonemap_mode = 3
+tonemap_exposure = 0.9
+tonemap_white = 6.0
+
+[sub_resource type="PlaneMesh" id="Agua_plano"]
+size = Vector2(260, 260)
+subdivide_width = 120
+subdivide_depth = 120
+
+[sub_resource type="ShaderMaterial" id="Agua_material"]
+render_priority = 0
+shader = ExtResource("3_agua")
+
+[node name="Principal" type="Node3D"]
+script = ExtResource("1_principal")
+
+[node name="Ambiente" type="WorldEnvironment" parent="."]
+environment = SubResource("Ambiente_recurso")
+
+[node name="Sol" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.733038, -0.610865, 0)
+light_color = Color(1, 0.93, 0.8, 1)
+light_energy = 0.95
+shadow_enabled = true
+shadow_opacity = 0.85
+directional_shadow_max_distance = 80.0
+
+[node name="Terreno" type="StaticBody3D" parent="."]
+script = ExtResource("2_terreno")
+
+[node name="Agua" type="MeshInstance3D" parent="."]
+mesh = SubResource("Agua_plano")
+material_override = SubResource("Agua_material")
+
+[node name="Montanas" type="Node3D" parent="."]
+script = ExtResource("4_montanas")
+
+[node name="Arbustos" type="Node3D" parent="."]
+script = ExtResource("5_arbustos")
+
+[node name="Estrellas" type="Node3D" parent="."]
+script = ExtResource("6_estrellas")
+
+[node name="Personaje" type="CharacterBody3D" parent="."]
+position = Vector3(9.286, 1.3, 16.43)
+script = ExtResource("7_personaje")
+
+[node name="Camara" type="Camera3D" parent="."]
+current = true
+script = ExtResource("8_camara")
+objetivo_ruta = NodePath("../Personaje")
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="Marcador" type="Control" parent="HUD"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("9_hud")
