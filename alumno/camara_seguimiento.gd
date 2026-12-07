@@ -1,12 +1,3 @@
-# Rol PERSONAJE · Cámara en perspectiva que sigue al personaje.
-#
-# La cámara quiere estar en un punto detrás y arriba del personaje:
-#   objetivo = personaje + (distancia y altura giradas por el azimut)
-# En lugar de saltar a ese punto, se acerca una fracción cada cuadro:
-#   factor = 1 - exp(-SUAVIDAD × delta)
-# Con ese factor el seguimiento se ve igual a 30 o a 144 cuadros por segundo.
-# Q y E giran la cámara alrededor del personaje.
-# Es @tool: en el editor también se coloca detrás del personaje.
 @tool
 extends Camera3D
 
@@ -20,6 +11,7 @@ var objetivo: Node3D
 var azimut := 0.0
 
 
+# Configura la camara y la posiciona detras del objetivo
 func _ready() -> void:
 	fov = 60.0
 	near = 0.1
@@ -31,11 +23,13 @@ func _ready() -> void:
 		look_at(objetivo.global_position + Vector3.UP, Vector3.UP)
 
 
+# Calcula la posicion deseada de la camara respecto al personaje
 func _posicion_deseada() -> Vector3:
 	var atras := Vector3(sin(azimut), 0.0, cos(azimut)) * DISTANCIA
 	return objetivo.global_position + atras + Vector3(0.0, ALTURA, 0.0)
 
 
+# Actualiza la rotacion y el seguimiento suave de la camara
 func _physics_process(delta: float) -> void:
 	if Engine.is_editor_hint() or objetivo == null:
 		return

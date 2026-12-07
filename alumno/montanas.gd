@@ -1,10 +1,7 @@
-# Decoración del fondo: montañas con nieve y nubes (sin colisión).
-# Es @tool: se ven en el editor.
 @tool
 extends Node3D
 
 const MONTANAS := [
-	# posición de la base, radio, altura
 	[Vector3(-45.0, 0.0, -70.0), 20.0, 26.0],
 	[Vector3(-12.0, 0.0, -80.0), 16.0, 20.0],
 	[Vector3(25.0, 0.0, -75.0), 18.0, 24.0],
@@ -20,6 +17,7 @@ const NUBES := [
 @export var color_nube := Color(0.97, 0.97, 0.98)
 
 
+# Crea un material mate con el color indicado
 func _material(color: Color) -> StandardMaterial3D:
 	var material := StandardMaterial3D.new()
 	material.albedo_color = color
@@ -27,6 +25,7 @@ func _material(color: Color) -> StandardMaterial3D:
 	return material
 
 
+# Genera las montanas nevadas y las nubes decorativas del fondo
 func _ready() -> void:
 	var material_roca := _material(color_roca)
 	var material_nieve := _material(color_nieve)
@@ -45,7 +44,7 @@ func _ready() -> void:
 		montana.material_override = material_roca
 		montana.position = base + Vector3(0.0, alto / 2.0 - 2.0, 0.0)
 		add_child(montana)
-		# La nieve: un cono más pequeño en la punta.
+
 		var cima := CylinderMesh.new()
 		cima.top_radius = 0.0
 		cima.bottom_radius = radio * 0.3

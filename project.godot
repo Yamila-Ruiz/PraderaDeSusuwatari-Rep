@@ -10,8 +10,8 @@ config_version=5
 
 [application]
 
-config/name="Pradera de Konpeito"
-config/description="Proyecto final de Graficación: un juego 3D de recolección en una pradera con lagunas."
+config/name="Pradera de Susuwatari"
+config/description="Proyecto final || Graficación. Un juego 3D de recolección en una pradera inspirada en los bonitos paisajes del Studio Ghibli con lagunas y montañas, una pelusita de personaje y algunos obstáculos que lo detienen de recolectar todas las estrellitas. Diviértete."
 run/main_scene="res://alumno/principal.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 

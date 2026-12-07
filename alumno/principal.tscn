@@ -1,14 +1,16 @@
-[gd_scene load_steps=15 format=3]
+[gd_scene format=3 uid="uid://dvdltw6svkubd"]
 
-[ext_resource type="Script" path="res://alumno/principal.gd" id="1_principal"]
-[ext_resource type="Script" path="res://alumno/terreno.gd" id="2_terreno"]
-[ext_resource type="Shader" path="res://alumno/agua.gdshader" id="3_agua"]
-[ext_resource type="Script" path="res://alumno/montanas.gd" id="4_montanas"]
-[ext_resource type="Script" path="res://alumno/arbustos.gd" id="5_arbustos"]
-[ext_resource type="Script" path="res://alumno/estrellas.gd" id="6_estrellas"]
-[ext_resource type="Script" path="res://alumno/personaje.gd" id="7_personaje"]
-[ext_resource type="Script" path="res://alumno/camara_seguimiento.gd" id="8_camara"]
-[ext_resource type="Script" path="res://alumno/hud.gd" id="9_hud"]
+[ext_resource type="Script" uid="uid://bibp7iljxmtr1" path="res://alumno/principal.gd" id="1_principal"]
+[ext_resource type="Script" uid="uid://kuxin8ejokrc" path="res://alumno/terreno.gd" id="2_terreno"]
+[ext_resource type="Shader" uid="uid://5ia88wnpm2hh" path="res://alumno/agua.gdshader" id="3_agua"]
+[ext_resource type="Script" uid="uid://b17wusld1xqee" path="res://alumno/montanas.gd" id="4_montanas"]
+[ext_resource type="Script" uid="uid://drjqxjohhiqyg" path="res://alumno/arbustos.gd" id="5_arbustos"]
+[ext_resource type="Script" uid="uid://dviacowypxqtb" path="res://alumno/estrellas.gd" id="6_estrellas"]
+[ext_resource type="Script" uid="uid://db5rnka50sd7t" path="res://alumno/personaje.gd" id="7_personaje"]
+[ext_resource type="Script" uid="uid://4t3ccfu8iqds" path="res://alumno/camara_seguimiento.gd" id="8_camara"]
+[ext_resource type="Script" uid="uid://bshuqfm5q77j5" path="res://alumno/hud.gd" id="9_hud"]
+[ext_resource type="Script" uid="uid://bx7xmee120dib" path="res://alumno/libelula.gd" id="10_libelula"]
+[ext_resource type="Script" uid="uid://clplpq4o78oj1" path="res://alumno/piedras.gd" id="11_piedras"]
 
 [sub_resource type="ProceduralSkyMaterial" id="Cielo_material"]
 sky_top_color = Color(0.2, 0.45, 0.75, 1)
@@ -31,57 +33,77 @@ tonemap_mode = 3
 tonemap_exposure = 0.9
 tonemap_white = 6.0
 
+[sub_resource type="ShaderMaterial" id="Agua_material"]
+render_priority = 0
+shader = ExtResource("3_agua")
+shader_parameter/color_profundo = Color(0.22, 0.52, 0.78, 1)
+shader_parameter/color_claro = Color(0.62, 0.84, 0.95, 1)
+shader_parameter/transparencia = 0.82
+shader_parameter/velocidad = 1.1
+shader_parameter/frecuencia = 0.55
+shader_parameter/amplitud = 0.06
+shader_parameter/bandas = 3.0
+
 [sub_resource type="PlaneMesh" id="Agua_plano"]
 size = Vector2(260, 260)
 subdivide_width = 120
 subdivide_depth = 120
 
-[sub_resource type="ShaderMaterial" id="Agua_material"]
-render_priority = 0
-shader = ExtResource("3_agua")
-
-[node name="Principal" type="Node3D"]
+[node name="Principal" type="Node3D" unique_id=671679592]
 script = ExtResource("1_principal")
 
-[node name="Ambiente" type="WorldEnvironment" parent="."]
+[node name="Ambiente" type="WorldEnvironment" parent="." unique_id=843997471]
 environment = SubResource("Ambiente_recurso")
 
-[node name="Sol" type="DirectionalLight3D" parent="."]
-rotation = Vector3(-0.733038, -0.610865, 0)
+[node name="Sol" type="DirectionalLight3D" parent="." unique_id=1465436405]
+transform = Transform3D(0.8191522, 0.38379726, -0.42625028, 0, 0.743145, 0.6691304, 0.5735762, -0.5481196, 0.60874885, 0, 0, 0)
 light_color = Color(1, 0.93, 0.8, 1)
 light_energy = 0.95
 shadow_enabled = true
 shadow_opacity = 0.85
 directional_shadow_max_distance = 80.0
 
-[node name="Terreno" type="StaticBody3D" parent="."]
+[node name="Terreno" type="StaticBody3D" parent="." unique_id=1555968618]
 script = ExtResource("2_terreno")
 
-[node name="Agua" type="MeshInstance3D" parent="."]
-mesh = SubResource("Agua_plano")
+[node name="Agua" type="MeshInstance3D" parent="." unique_id=824395177]
 material_override = SubResource("Agua_material")
+mesh = SubResource("Agua_plano")
 
-[node name="Montanas" type="Node3D" parent="."]
+[node name="Montanas" type="Node3D" parent="." unique_id=1770075494]
 script = ExtResource("4_montanas")
 
-[node name="Arbustos" type="Node3D" parent="."]
+[node name="Arbustos" type="Node3D" parent="." unique_id=1985285262]
 script = ExtResource("5_arbustos")
+colores_flor = Array[Color]([Color(0.98, 0.63699996, 0.76048005, 1), Color(1, 0.901, 0.55, 1), Color(0.78144, 0.672, 0.96, 1), Color(1, 1, 1, 1)])
 
-[node name="Estrellas" type="Node3D" parent="."]
+[node name="Estrellas" type="Node3D" parent="." unique_id=19620372]
 script = ExtResource("6_estrellas")
+colores = Array[Color]([Color(0.98, 0.63699996, 0.76048005, 1), Color(0.644, 0.92, 0.78752, 1), Color(1, 0.901, 0.55, 1), Color(0.78144, 0.672, 0.96, 1), Color(1, 1, 1, 1), Color(1, 0.776, 0.65, 1)])
 
-[node name="Personaje" type="CharacterBody3D" parent="."]
-position = Vector3(9.286, 1.3, 16.43)
+[node name="Libelula" type="Node3D" parent="." unique_id=1244293967]
+transform = Transform3D(-0.35642436, 0, -0.9343242, 0, 1, 0, 0.9343242, 0, -0.35642436, -2.9847794, 1.3958966, -10.735041)
+script = ExtResource("10_libelula")
+
+[node name="Piedras" type="Node3D" parent="." unique_id=1090312572]
+script = ExtResource("11_piedras")
+
+[node name="Personaje" type="CharacterBody3D" parent="." unique_id=1500763307]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.286, 1.3, 16.43)
 script = ExtResource("7_personaje")
 
-[node name="Camara" type="Camera3D" parent="."]
+[node name="Camara" type="Camera3D" parent="." unique_id=1524240947]
+transform = Transform3D(1, 0, 0, 0, 0.9161573, 0.40081885, 0, -0.40081885, 0.9161573, 9.286, 5.8, 24.43)
 current = true
+fov = 60.0
+near = 0.1
+far = 400.0
 script = ExtResource("8_camara")
 objetivo_ruta = NodePath("../Personaje")
 
-[node name="HUD" type="CanvasLayer" parent="."]
+[node name="HUD" type="CanvasLayer" parent="." unique_id=805134086]
 
-[node name="Marcador" type="Control" parent="HUD"]
+[node name="Marcador" type="Control" parent="HUD" unique_id=938602014]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0

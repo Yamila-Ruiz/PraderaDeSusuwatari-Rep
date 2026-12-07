@@ -1,8 +1,3 @@
-# Rol JUEGO · Una estrellita de azúcar que se recoge.
-#
-# La malla es propia: una estrella de 5 puntas extruida (con grosor), armada
-# triángulo por triángulo. Flota, gira y, cuando el personaje la toca
-# (su área detecta el cuerpo), avisa con la señal "recogida" y desaparece.
 @tool
 extends Area3D
 
@@ -20,7 +15,7 @@ var _fase := 0.0
 var _vista: MeshInstance3D
 
 
-# Construye la malla de la estrella con SurfaceTool.
+# Construye la malla 3D de la estrella de 5 puntas
 static func crear_malla() -> ArrayMesh:
 	var contorno: Array[Vector3] = []
 	for i in range(10):
@@ -35,16 +30,15 @@ static func crear_malla() -> ArrayMesh:
 	for i in range(10):
 		var p := contorno[i]
 		var q := contorno[(i + 1) % 10]
-		# Cara de enfrente y cara de atrás (como un abanico desde el centro).
 		st.add_vertex(frente); st.add_vertex(q + frente); st.add_vertex(p + frente)
 		st.add_vertex(atras); st.add_vertex(p + atras); st.add_vertex(q + atras)
-		# El costado: dos triángulos entre la orilla de enfrente y la de atrás.
 		st.add_vertex(p + frente); st.add_vertex(q + frente); st.add_vertex(q + atras)
 		st.add_vertex(p + frente); st.add_vertex(q + atras); st.add_vertex(p + atras)
 	st.generate_normals()
 	return st.commit()
 
 
+# Inicializa la malla, el material brillante y la colision de la estrella
 func _ready() -> void:
 	_altura_base = position.y
 	_fase = randf() * TAU
@@ -70,12 +64,14 @@ func _ready() -> void:
 	body_entered.connect(_al_entrar)
 
 
+# Anima el giro y flotacion de la estrella
 func _process(delta: float) -> void:
 	_fase += delta
 	_vista.rotate_y(VELOCIDAD_GIRO * delta)
 	position.y = _altura_base + sin(_fase * 2.0) * ALTURA_FLOTE
 
 
+# Detecta cuando el jugador toca la estrella para recogerla
 func _al_entrar(cuerpo: Node3D) -> void:
 	if Engine.is_editor_hint():
 		return

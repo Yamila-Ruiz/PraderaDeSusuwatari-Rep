@@ -1,5 +1,3 @@
-# Rol MUNDO · Coloca los arbustos fractales en las posiciones del boceto.
-# Es @tool: los arbustos también se ven en el editor.
 @tool
 extends Node3D
 
@@ -13,13 +11,14 @@ const POSICIONES_BOCETO := [
 
 @export var tamano := 1.1
 @export var colores_flor: Array[Color] = [
-	Color.from_hsv(0.94, 0.35, 0.98),  # rosa
-	Color.from_hsv(0.13, 0.45, 1.0),   # amarillo
-	Color.from_hsv(0.73, 0.3, 0.96),   # lila
-	Color.from_hsv(0.0, 0.0, 1.0),     # blanco
+	Color.from_hsv(0.94, 0.35, 0.98),
+	Color.from_hsv(0.13, 0.45, 1.0),
+	Color.from_hsv(0.73, 0.3, 0.96),
+	Color.from_hsv(0.0, 0.0, 1.0),
 ]
 
 
+# Coloca los arbustos fractales sobre el terreno
 func _ready() -> void:
 	for i in POSICIONES_BOCETO.size():
 		var posicion := Terreno.sobre_el_suelo(POSICIONES_BOCETO[i], 0.0)
